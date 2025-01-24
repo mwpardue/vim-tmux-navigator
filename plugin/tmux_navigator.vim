@@ -62,7 +62,16 @@ if !exists("g:tmux_navigator_no_wrap")
   let g:tmux_navigator_no_wrap = 0
 endif
 
+if !exists("g:tmux_navigator_window_switch")
+  let g:tmux_navigator_window_switch = 0
+endif
+
+if tmux_navigator_window_switch == 1 && tmux_navigator_no_wrap == 1
+  let g:tmux_navigator_window_switch = 0
+endif
+
 let s:pane_position_from_direction = {'h': 'left', 'j': 'bottom', 'k': 'top', 'l': 'right'}
+let s:window_position_from_direction = {'h': 'previous-window', 'j': '', 'k': '', 'l': 'next-window'}
 
 function! s:TmuxOrTmateExecutable()
   return (match($TMUX, 'tmate') != -1 ? 'tmate' : 'tmux')
@@ -136,6 +145,9 @@ function! s:TmuxAwareNavigate(direction)
     endif
     if g:tmux_navigator_no_wrap == 1
       let args = 'if -F "#{pane_at_' . s:pane_position_from_direction[a:direction] . '}" "" "' . args . '"'
+    endif
+    if g:tmux_navigator_window_switch == 1
+      let args = 'if -F "#{pane_at_' . s:pane_position_from_direction[a:direction] . '}" "' . s:window_position_from_direction[a:direction] . '" "' . args . '"'
     endif
     silent call s:TmuxCommand(args)
     if s:NeedsVitalityRedraw()
