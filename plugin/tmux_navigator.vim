@@ -71,7 +71,7 @@ if tmux_navigator_window_switch == 1 && tmux_navigator_no_wrap == 1
 endif
 
 let s:pane_position_from_direction = {'h': 'left', 'j': 'bottom', 'k': 'top', 'l': 'right'}
-let s:window_position_from_direction = {'h': 'previous-window', 'j': '', 'k': '', 'l': 'next-window'}
+let s:window_position_from_direction = {'h': 'previous-window', 'j': 'switch-client -n -O creation', 'k': 'switch-client -p -O creation', 'l': 'next-window'}
 
 function! s:TmuxOrTmateExecutable()
   return (match($TMUX, 'tmate') != -1 ? 'tmate' : 'tmux')
